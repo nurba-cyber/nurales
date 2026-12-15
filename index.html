@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCraft — Онлайн-курсы по разработке и IT</title>
+
+  <!-- Фавикон (SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath fill='%23ffffff' d='M10 11l-5 5 5 5 1.4-1.4L7.8 16l3.6-3.6L10 11zm12 0l-1.4 1.4L24.2 16l-3.6 3.6L22 21l5-5-5-5zm-4.5-1L13.5 22h2l4-12h-2z'/%3E%3C/svg%3E">
+
+  <!-- Подключение Tailwind CSS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Собственные стили -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="site-body min-h-screen flex flex-col">
+
+  <!-- Шапка (position: sticky в style.css) -->
+  <header class="site-header bg-white/95 border-b border-slate-200">
+    <div class="header-inner max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="brand-logo text-lg sm:text-xl font-bold tracking-tight text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-lg px-1">
+        CodeCraft
+      </a>
+
+      <!-- Компактное меню на телефоне (375 px) и развёрнутое на md/lg -->
+      <nav aria-label="Основная навигация" class="site-nav flex flex-wrap items-center gap-1.5 sm:gap-3 md:gap-6 text-xs sm:text-sm font-medium">
+        <a href="#courses" class="nav-link px-2 py-1 rounded-md text-slate-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          Курсы
+        </a>
+        <a href="dashboard.html" class="nav-link px-2 py-1 rounded-md text-slate-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          Кабинет
+        </a>
+        <a href="login.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          Войти
+        </a>
+        <a href="register.html" class="btn-primary px-3 sm:px-3.5 py-1.5 rounded-lg text-white font-semibold hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2">
+          Регистрация
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Главный блок (Hero) с анимацией @keyframes heroEntrance -->
+    <section class="hero-section max-w-6xl mx-auto px-4 pt-8 pb-10 md:pt-14 md:pb-16">
+      <div class="hero-card bg-white border border-slate-200 p-5 sm:p-8 md:p-12 shadow-sm">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-blue-700 mb-4">
+          Практические программы обучения
+        </span>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight max-w-3xl">
+          Учитесь веб-разработке и программированию на реальных задачах
+        </h1>
+        <p class="mt-4 text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl">
+          Структурированные курсы, пошаговые задания и понятная теория без воды. Начните с основ и соберите портфолио для старта в IT.
+        </p>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center">
+          <a href="#courses" class="btn-primary inline-flex justify-center items-center px-6 py-3 rounded-xl text-white font-semibold hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2">
+            Смотреть курсы
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сетка карточек курсов (CSS Grid: 1 -> 2 -> 3 колонки) -->
+    <section id="courses" class="max-w-6xl mx-auto px-4 pb-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Популярные курсы</h2>
+          <p class="text-sm text-slate-600 mt-1">Выберите курс и перейдите в личный кабинет или к входу</p>
+        </div>
+        <a href="dashboard.html" class="text-sm font-semibold text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-600 rounded w-fit">
+          Открыть кабинет →
+        </a>
+      </div>
+
+      <div class="courses-grid">
+        <!-- Карточка 1 -->
+        <article class="course-card bg-white border border-slate-200 overflow-hidden shadow-sm">
+          <span class="card-badge">Новинка</span>
+          <img src="images/course-web.jpg" alt="Вёрстка сайтов на HTML, CSS и Tailwind CSS" class="w-full h-44 object-cover bg-slate-200">
+          <div class="p-5">
+            <p class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Фронтенд</p>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">HTML, CSS и адаптивная вёрстка</h3>
+            <p class="text-sm text-slate-600 mt-2">
+              Семантика, Flexbox, CSS Grid, медиазапросы и современный Tailwind CSS для уверенной вёрстки интерфейсов.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="font-bold text-slate-900">4 900 ₽</span>
+              <a href="dashboard.html" class="text-sm font-semibold text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-600 rounded">
+                Перейти к курсу →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Карточка 2 -->
+        <article class="course-card bg-white border border-slate-200 overflow-hidden shadow-sm">
+          <span class="card-badge card-badge--accent">Хит</span>
+          <img src="images/course-python.jpg" alt="Программирование и алгоритмы на Python" class="w-full h-44 object-cover bg-slate-200">
+          <div class="p-5">
+            <p class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Программирование</p>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Основы Python и алгоритмов</h3>
+            <p class="text-sm text-slate-600 mt-2">
+              Функции, структуры данных, работа с файлами и разбор типовых задач от базового уровня до практики.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="font-bold text-slate-900">5 500 ₽</span>
+              <a href="dashboard.html" class="text-sm font-semibold text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-600 rounded">
+                Перейти к курсу →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Карточка 3 -->
+        <article class="course-card bg-white border border-slate-200 overflow-hidden shadow-sm">
+          <span class="card-badge">−20%</span>
+          <img src="images/course-sec.jpg" alt="Основы сетевой и веб-безопасности" class="w-full h-44 object-cover bg-slate-200">
+          <div class="p-5">
+            <p class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Безопасность</p>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Базовая веб-безопасность и Linux</h3>
+            <p class="text-sm text-slate-600 mt-2">
+              Работа в терминале Linux, разбор уязвимостей веб-приложений и базовые правила защиты данных.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="font-bold text-slate-900">4 400 ₽</span>
+              <a href="dashboard.html" class="text-sm font-semibold text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-600 rounded">
+                Перейти к курсу →
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="bg-slate-900 text-slate-300 py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>© 2026 CodeCraft. Учебный проект по веб-разработке.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 rounded">Главная</a>
+        <a href="login.html" class="hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 rounded">Вход</a>
+        <a href="register.html" class="hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 rounded">Регистрация</a>
+        <a href="dashboard.html" class="hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 rounded">Кабинет</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

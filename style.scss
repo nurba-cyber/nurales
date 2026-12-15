@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* 1. Переменные SCSS ($) и CSS-переменные (:root) */
+$color-primary: #2563eb;
+$color-accent: #0ea5e9;
+$color-bg: #f8fafc;
+$color-text: #0f172a;
+$card-radius: 16px;
+$font-main: 'Inter', sans-serif;
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-accent: #{$color-accent};
+  --color-bg: #{$color-bg};
+  --color-text: #{$color-text};
+  --card-radius: #{$card-radius};
+}
+
+/* 2. Миксины (@mixin) */
+@mixin lift-card($lift: -5px, $shadow-alpha: 0.14) {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease;
+
+  &:hover {
+    transform: translateY($lift);
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, $shadow-alpha);
+  }
+}
+
+@mixin grid-columns($cols) {
+  grid-template-columns: repeat($cols, minmax(0, 1fr));
+}
+
+/* 3. Анимация @keyframes */
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 4. Базовые стили, вложенность и &:hover */
+.site-body {
+  font-family: $font-main;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: $color-primary;
+  }
+}
+
+.hero-section {
+  animation: heroEntrance 0.7s ease-out both;
+
+  > div {
+    border-radius: var(--card-radius);
+  }
+}
+
+/* 5. Сетка карточек на CSS Grid (базово 1 колонка для 375 px) */
+.courses-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* 6. Позиционирование (sticky, relative, absolute) и вложенность карточки */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.course-card {
+  position: relative;
+  border-radius: var(--card-radius);
+  @include lift-card(-5px, 0.14);
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+
+    &--accent {
+      background-color: var(--color-accent);
+    }
+  }
+}
+
+/* 7. Адаптивность под 768 px и 1280 px */
+@media (min-width: 768px) {
+  .courses-grid {
+    @include grid-columns(2);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .courses-grid {
+    @include grid-columns(3);
+    gap: 28px;
+  }
+}

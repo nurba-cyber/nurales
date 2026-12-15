@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация — CodeCraft</title>
+
+  <!-- Фавикон (SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath fill='%23ffffff' d='M10 11l-5 5 5 5 1.4-1.4L7.8 16l3.6-3.6L10 11zm12 0l-1.4 1.4L24.2 16l-3.6 3.6L22 21l5-5-5-5zm-4.5-1L13.5 22h2l4-12h-2z'/%3E%3C/svg%3E">
+
+  <!-- Подключение Tailwind CSS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Собственные стили -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="site-body min-h-screen flex flex-col">
+
+  <!-- Единая шапка -->
+  <header class="site-header bg-white/95 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="brand-logo text-xl font-bold tracking-tight text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-lg px-1">
+        CodeCraft
+      </a>
+
+      <nav aria-label="Основная навигация" class="flex flex-wrap items-center gap-2 sm:gap-4 md:gap-6 text-sm font-medium">
+        <a href="index.html#courses" class="nav-link px-2 py-1 rounded-md text-slate-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          Курсы
+        </a>
+        <a href="dashboard.html" class="nav-link px-2 py-1 rounded-md text-slate-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          Кабинет
+        </a>
+        <a href="login.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          Войти
+        </a>
+        <a href="register.html" class="btn-primary px-3.5 py-1.5 rounded-lg text-white font-semibold hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2">
+          Регистрация
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Основной блок с формой регистрации -->
+  <main class="flex-1 flex items-center justify-center px-4 py-10 md:py-14">
+    <section class="hero-section w-full max-w-lg bg-white border border-slate-200 p-6 sm:p-8 shadow-sm rounded-2xl">
+      <div class="mb-6 text-center">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-blue-700 mb-3">
+          Новый аккаунт
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Регистрация студента</h1>
+        <p class="text-sm text-slate-600 mt-1">
+          Заполните форму, чтобы начать обучение на платформе CodeCraft
+        </p>
+      </div>
+
+      <form action="login.html" method="get" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="reg-firstname" class="block text-sm font-medium text-slate-700 mb-1">
+              Имя
+            </label>
+            <input
+              id="reg-firstname"
+              name="first_name"
+              type="text"
+              required
+              minlength="2"
+              pattern="[A-Za-zА-Яа-яЁё\s\-]{2,40}"
+              autocomplete="given-name"
+              placeholder="Нурбол"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 hover:border-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30"
+            >
+          </div>
+
+          <div>
+            <label for="reg-lastname" class="block text-sm font-medium text-slate-700 mb-1">
+              Фамилия
+            </label>
+            <input
+              id="reg-lastname"
+              name="last_name"
+              type="text"
+              required
+              minlength="2"
+              pattern="[A-Za-zА-Яа-яЁё\s\-]{2,40}"
+              autocomplete="family-name"
+              placeholder="Канатов"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 hover:border-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30"
+            >
+          </div>
+        </div>
+
+        <div>
+          <label for="reg-email" class="block text-sm font-medium text-slate-700 mb-1">
+            E-mail
+          </label>
+          <input
+            id="reg-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="name@example.com"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 hover:border-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30"
+          >
+        </div>
+
+        <div>
+          <label for="reg-phone" class="block text-sm font-medium text-slate-700 mb-1">
+            Телефон
+          </label>
+          <input
+            id="reg-phone"
+            name="phone"
+            type="tel"
+            required
+            minlength="7"
+            pattern="[\+]?[0-9\s\-\(\)]{7,20}"
+            autocomplete="tel"
+            placeholder="+996 555 000 000"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 hover:border-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30"
+          >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="reg-password" class="block text-sm font-medium text-slate-700 mb-1">
+              Пароль
+            </label>
+            <input
+              id="reg-password"
+              name="password"
+              type="password"
+              required
+              minlength="6"
+              pattern="[^\s]{6,64}"
+              autocomplete="new-password"
+              placeholder="Минимум 6 символов"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 hover:border-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30"
+            >
+          </div>
+
+          <div>
+            <label for="reg-password-confirm" class="block text-sm font-medium text-slate-700 mb-1">
+              Повтор пароля
+            </label>
+            <input
+              id="reg-password-confirm"
+              name="password_confirm"
+              type="password"
+              required
+              minlength="6"
+              pattern="[^\s]{6,64}"
+              autocomplete="new-password"
+              placeholder="Повторите пароль"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 hover:border-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30"
+            >
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <label for="reg-terms" class="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer select-none hover:text-slate-900">
+            <input
+              id="reg-terms"
+              name="terms"
+              type="checkbox"
+              required
+              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-600"
+            >
+            <span>
+              Я принимаю правила платформы и согласен с обработкой регистрационных данных
+            </span>
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-primary w-full py-2.5 px-4 rounded-xl text-white font-semibold text-sm cursor-pointer hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+        >
+          Зарегистрироваться
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-slate-600">
+        Уже есть аккаунт?
+        <a href="login.html" class="font-semibold text-blue-600 hover:text-blue-700 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-600 rounded px-0.5">
+          Войти
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Единый подвал -->
+  <footer class="bg-slate-900 text-slate-300 py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>© 2026 CodeCraft. Учебный проект по веб-разработке.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 rounded">Главная</a>
+        <a href="login.html" class="hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 rounded">Вход</a>
+        <a href="register.html" class="hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 rounded">Регистрация</a>
+        <a href="dashboard.html" class="hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 rounded">Кабинет</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
